@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <title>نظام اجازات موظفي فرع غدامس</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --bg-accent: #eaf2f8;
+      --card: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #0b5f59;
+      --primary-light: #ccfbf1;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --warning: #d97706;
+      --warning-light: #fef3c7;
+      --success: #059669;
+      --success-light: #d1fae5;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, #eef6f5 0%, var(--bg) 220px);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+
+    /* Header */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-icon {
+      width: 58px;
+      height: 58px;
+      background: linear-gradient(135deg, var(--primary) 0%, #14b8a6 100%);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .brand h1 {
+      font-size: 30px;
+      font-weight: 800;
+      color: #134e4a;
+      margin-bottom: 4px;
+      letter-spacing: -0.3px;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .btn {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(15, 118, 110, 0.3);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(229, 231, 235, 0.8);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 4px;
+      height: 100%;
+      border-radius: 0 16px 16px 0;
+    }
+
+    .stat-card.teal::before { background: #14b8a6; }
+    .stat-card.blue::before { background: #3b82f6; }
+    .stat-card.amber::before { background: #f59e0b; }
+    .stat-card.green::before { background: #10b981; }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stat-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .stat-card.teal .stat-icon { background: #ccfbf1; color: #0f766e; }
+    .stat-card.blue .stat-icon { background: #dbeafe; color: #2563eb; }
+    .stat-card.amber .stat-icon { background: #fef3c7; color: #d97706; }
+    .stat-card.green .stat-icon { background: #d1fae5; color: #059669; }
+
+    .stat-info .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .stat-info .stat-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .stat-info .stat-value span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    /* Table Card */
+    .table-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(229, 231, 235, 0.8);
+      overflow: hidden;
+    }
+
+    .table-card-header {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: linear-gradient(180deg, #fbfefd 0%, #ffffff 100%);
+    }
+
+    .table-card-header h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #134e4a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .table-card-header h2 .count-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 13px;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 280px;
+      max-width: 100%;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: #9ca3af;
+      pointer-events: none;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 42px 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 14px;
+      background: #f9fafb;
+      color: var(--text);
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    .search-wrap input:focus {
+      border-color: #5eead4;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+    }
+
+    .search-wrap input::placeholder {
+      color: #9ca3af;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+    }
+
+    thead th {
+      background: #f8fafb;
+      padding: 14px 20px;
+      text-align: right;
+      font-size: 13px;
+      font-weight: 700;
+      color: #4b5563;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 16px 20px;
+      border-bottom: 1px solid #f0f2f5;
+      font-size: 15px;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover {
+      background: #f9fefd;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .employee-cell {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .employee-name {
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 2px;
+    }
+
+    .employee-id {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .num-badge.total {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .num-badge.taken {
+      background: #fff7ed;
+      color: #c2410c;
+    }
+
+    .num-badge.remaining.good {
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    .num-badge.remaining.low {
+      background: #fffbeb;
+      color: #b45309;
+    }
+
+    .num-badge.remaining.critical {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+
+    /* Progress bar */
+    .usage-wrap {
+      min-width: 160px;
+    }
+
+    .usage-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .usage-label strong {
+      color: #374151;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #edf2f7;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+
+    .progress-bar.good { background: linear-gradient(90deg, #34d399, #10b981); }
+    .progress-bar.low { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+    .progress-bar.critical { background: linear-gradient(90deg, #f87171, #ef4444); }
+
+    /* Status pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .status-pill.good {
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    .status-pill.low {
+      background: #fffbeb;
+      color: #b45309;
+    }
+
+    .status-pill.critical {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+
+    /* Actions */
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #6b7280;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .btn-icon:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-icon.leave:hover {
+      background: #fff7ed;
+      color: #c2410c;
+      border-color: #fed7aa;
+    }
+
+    .btn-icon.delete:hover {
+      background: #fef2f2;
+      color: #dc2626;
+      border-color: #fecaca;
+    }
+
+    .btn-icon:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Empty state */
+    .empty-state {
+      padding: 60px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state .empty-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      background: #f3f4f6;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9ca3af;
+    }
+
+    .empty-state .empty-icon svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .empty-state h3 {
+      font-size: 18px;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+      animation: modalIn 0.25s ease;
+      overflow: hidden;
+    }
+
+    .modal.modal-sm {
+      max-width: 440px;
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-header {
+      padding: 22px 26px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-header h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #134e4a;
+    }
+
+    .modal-header p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: none;
+      background: #f3f4f6;
+      color: #6b7280;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .modal-close svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .modal-body {
+      padding: 24px 26px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+
+    .form-group label .req {
+      color: #ef4444;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 15px;
+      color: var(--text);
+      background: #fff;
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: #5eead4;
+      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+    }
+
+    .form-control::placeholder {
+      color: #9ca3af;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .form-error {
+      font-size: 13px;
+      color: #dc2626;
+      margin-top: 10px;
+      min-height: 20px;
+      display: none;
+    }
+
+    .form-error.show {
+      display: block;
+    }
+
+    .modal-footer {
+      padding: 18px 26px 24px;
+      display: flex;
+      gap: 12px;
+      justify-content: flex-start;
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #4b5563;
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    .btn-block {
+      min-width: 130px;
+      justify-content: center;
+    }
+
+    /* Leave modal info */
+    .leave-employee-info {
+      background: #f8fafb;
+      border: 1px solid #edf2f7;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .leave-employee-info .avatar {
+      width: 40px;
+      height: 40px;
+      font-size: 15px;
+    }
+
+    .leave-employee-info .name {
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .leave-employee-info .meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .leave-employee-info .meta strong {
+      color: #059669;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      background: #1f2937;
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      animation: toastIn 0.25s ease, toastOut 0.25s ease 2.8s forwards;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast.success { background: #065f46; }
+    .toast.error { background: #991b1b; }
+
+    @keyframes toastIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes toastOut {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(20px); opacity: 0; }
+    }
+
+    /* Footer note */
+    .footer-note {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: #9ca3af;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        padding: 20px 14px 36px;
+      }
+      .brand h1 {
+        font-size: 24px;
+      }
+      .page-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .page-header .btn-primary {
+        justify-content: center;
+      }
+      .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .stat-card {
+        padding: 16px;
+      }
+      .stat-info .stat-value {
+        font-size: 22px;
+      }
+      .table-card-header {
+        padding: 18px;
+      }
+      .search-wrap {
+        width: 100%;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .modal-header, .modal-body, .modal-footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .toast-container {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Admin / sync */
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .admin-badge { display: inline-flex; align-items: center; gap: 8px; background: #ecfdf5; color: #065f46; padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; border: 1px solid #a7f3d0; }
+    .admin-badge .dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; }
+    .sync-bar { margin: -10px 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #ffffff; border: 1px solid #e6ecef; border-radius: 12px; padding: 10px 14px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); font-size: 13px; color: #52606d; }
+    .sync-status { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+    .sync-dot { width: 9px; height: 9px; border-radius: 50%; background: #9ca3af; flex-shrink:0; }
+    .sync-dot.ok { background: #10b981; }
+    .sync-dot.err { background: #ef4444; }
+    .sync-dot.loading { background: #f59e0b; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .btn-small { padding: 8px 12px; font-size: 13px; border-radius: 9px; }
+    .admin-only { display: none !important; }
+    body.is-admin .admin-only { display: inline-flex !important; }
+    body.is-admin th.admin-only, body.is-admin td.admin-only { display: table-cell !important; }
+    .login-note { font-size: 12px; color: #6b7280; margin-top: 10px; line-height: 1.7; }
+    .readonly-note { margin: -6px 0 18px; background: #f8fafc; border: 1px solid #e5e7eb; color: #64748b; padding: 10px 14px; border-radius: 10px; font-size: 13px; }
+    body.is-admin .readonly-note { display: none; }
+    @media (max-width: 700px) { .header-actions { width: 100%; } .header-actions .btn { flex: 1; justify-content: center; } .sync-bar { flex-direction: column; align-items: flex-start; } }
+
+    /* ===== Mobile: turn the employees table into cards (no horizontal scroll) ===== */
+    @media (max-width: 700px) {
+      html, body { overflow-x: hidden; }
+      .table-wrap { overflow-x: visible; padding: 12px; }
+      table { min-width: 0; width: 100%; display: block; }
+      thead { display: none; }
+      tbody { display: block; }
+      tbody tr {
+        display: block;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        margin-bottom: 12px;
+        padding: 6px 14px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      }
+      tbody tr:last-child { margin-bottom: 0; }
+      tbody td,
+      tbody tr:last-child td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 0;
+        font-size: 14px;
+        border-bottom: 1px dashed var(--border);
+      }
+      tbody td:last-child,
+      tbody tr:last-child td:last-child { border-bottom: none; }
+      tbody td::before {
+        flex-shrink: 0;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      tbody td:nth-child(1)::before { content: none; }
+      tbody td:nth-child(1) { padding: 12px 0; }
+      tbody td:nth-child(2)::before { content: "الرصيد الإجمالي"; }
+      tbody td:nth-child(3)::before { content: "المأخوذة خلال العام"; }
+      tbody td:nth-child(4)::before { content: "نسبة الاستخدام"; }
+      tbody td:nth-child(5)::before { content: "إجراءات"; }
+      .stats { grid-template-columns: 1fr; }
+      .stat-card { padding: 16px 18px; }
+      body.is-admin td.admin-only {
+        display: flex !important;
+        flex-wrap: wrap;
+      }
+      .usage-wrap { min-width: 0; width: 60%; }
+      .employee-cell { min-width: 0; }
+      .employee-name { word-break: break-word; }
+    }
+
+    /* ===== Look & feel refinements ===== */
+    .stats { grid-template-columns: minmax(0, 340px); margin-bottom: 22px; }
+    .stat-card { transition: transform .2s ease, box-shadow .2s ease; }
+    .stat-card:hover { transform: translateY(-2px); }
+    .stat-info .stat-value { font-size: 30px; font-weight: 800; }
+    thead th { background: linear-gradient(180deg, #f1f8f7 0%, #f8fafb 100%); color: #134e4a; }
+    tbody tr { transition: background .15s ease; }
+    @media (min-width: 701px) { tbody tr:nth-child(even) { background: #fbfdfd; } }
+    .progress-track { border-radius: 999px; overflow: hidden; }
+    .progress-bar { border-radius: 999px; transition: width .4s ease; }
+    .btn-icon.labeled { width: auto; padding: 0 12px; gap: 6px; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; font-size: 13px; font-weight: 700; }
+    .btn-icon.balance { color: #047857; border-color: #a7f3d0; background: #f0fdf9; }
+    .btn-icon.balance:hover { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+    .btn-icon.leave:not(:disabled) { color: #c2410c; border-color: #fed7aa; background: #fffaf5; }
+    .check-row { display: flex; align-items: center; gap: 10px; padding: 12px 14px; margin-top: 4px; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; font-size: 14px; font-weight: 600; color: #134e4a; cursor: pointer; }
+    .check-row input { width: 18px; height: 18px; accent-color: var(--primary); flex-shrink: 0; }
+    @media (max-width: 700px) { .stats { grid-template-columns: 1fr; } }
+    .btn-icon.leave:not(:disabled):hover { background: #ffedd5; border-color: #fdba74; }
+
+    /* ===== Round 3: layout / font ===== */
+    body, button, input, select, textarea { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+    .page-header { justify-content: center; margin-bottom: 18px; }
+    .brand { flex-direction: column; text-align: center; gap: 12px; }
+    .brand h1 { text-align: center; letter-spacing: 0; margin-bottom: 0; line-height: 1.5; }
+    .brand h1 .accent { color: var(--primary); }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+    .top-row .stats { display: block; flex: 1 1 auto; min-width: 0; max-width: 340px; margin: 0; }
+    .top-row .stat-card { padding: 12px 18px; }
+    .top-row .stat-icon { width: 44px; height: 44px; }
+    .top-row .stat-info .stat-value { font-size: 26px; }
+    .top-row .header-actions { width: auto; flex: 0 0 auto; margin-right: auto; }
+    .top-row .header-actions .btn { flex: 0 0 auto; }
+    .refresh-row { display: flex; justify-content: flex-end; margin: 0 0 10px; }
+    .refresh-btn { background: none; border: none; box-shadow: none; padding: 6px 4px; color: var(--primary); font-weight: 700; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .refresh-btn svg { width: 17px; height: 17px; }
+    .refresh-btn:hover { color: var(--primary-dark); }
+    .refresh-btn.spinning svg { animation: spin360 .8s linear infinite; }
+    @keyframes spin360 { to { transform: rotate(-360deg); } }
+    @media (max-width: 700px) {
+      .brand h1 { font-size: 22px; }
+      .top-row { flex-wrap: nowrap; }
+      .top-row .stats { max-width: none; }
+      .top-row .stat-card { padding: 10px 14px; gap: 12px; }
+      .top-row .stat-icon { width: 38px; height: 38px; }
+      .top-row .stat-info .stat-value { font-size: 22px; }
+      .top-row .header-actions .btn { padding: 11px 14px; }
+      body.is-admin .top-row { flex-wrap: wrap; }
+      body.is-admin .top-row .header-actions { width: 100%; }
+      body.is-admin .top-row .header-actions .btn-primary { flex: 1; justify-content: center; }
+    }
+
+    /* ===== Round 4: top boxes + org name ===== */
+    .org-name { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 6px; color: var(--primary); font-size: 19px; font-weight: 800; }
+    .org-name::before, .org-name::after { content: ''; height: 2px; width: 34px; border-radius: 2px; background: linear-gradient(90deg, transparent, #5eead4); }
+    .org-name::after { transform: scaleX(-1); }
+    .brand-text { text-align: center; }
+
+    .top-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 560px; margin: 0 auto 10px; }
+    .top-row .header-actions { display: contents; }
+    .top-row .stats { display: block; width: 100%; max-width: none; margin: 0; }
+    .top-row .stat-card,
+    #btnOpenLoginModal,
+    .top-row .admin-badge {
+      height: 72px; width: 100%;
+      background: #ecfdf5;
+      border: 1px solid #bbf7d0;
+      border-radius: 16px;
+      box-shadow: none;
+    }
+    .top-row .stat-card { padding: 0 16px; gap: 12px; justify-content: center; }
+    .top-row .stat-card::before { display: none; }
+    .top-row .stat-card:hover { transform: none; }
+    .top-row .stat-icon { width: 42px; height: 42px; background: #d1fae5; color: #047857; }
+    .top-row .stat-info .stat-label { font-size: 13px; color: #047857; }
+    .top-row .stat-info .stat-value { font-size: 26px; color: #064e3b; }
+    #btnOpenLoginModal { justify-content: center; color: #047857; font-size: 16px; font-weight: 800; padding: 0 12px; }
+    #btnOpenLoginModal:hover { background: #d1fae5; transform: none; box-shadow: none; }
+    #btnOpenLoginModal svg { width: 22px !important; height: 22px !important; }
+    .top-row .admin-badge { justify-content: center; gap: 10px; padding: 0 12px; font-size: 15px; }
+    #btnOpenAddModal { grid-column: 1 / -1; justify-content: center; height: 52px; border-radius: 14px; }
+    @media (max-width: 700px) {
+      .top-row { gap: 10px; }
+      .top-row .stat-card { padding: 0 10px; gap: 10px; }
+      .top-row .stat-icon { width: 38px; height: 38px; }
+      .top-row .stat-info .stat-value { font-size: 24px; }
+      #btnOpenLoginModal { font-size: 15px; gap: 8px; }
+      .org-name { font-size: 17px; }
+      .org-name::before, .org-name::after { width: 24px; }
+    }
+    .top-row .admin-badge { white-space: nowrap; gap: 8px; font-size: 14px; }
+    .top-row .admin-badge button { padding: 6px 10px !important; margin: 0 !important; font-size: 13px; }
+
+    /* ===== Round 5: leave dates + leaves log ===== */
+    .date-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 4px; }
+    .date-col label { display: block; font-weight: 700; font-size: 14px; color: #374151; margin-bottom: 6px; }
+    .date-input { display: flex; align-items: center; justify-content: center; gap: 3px; background: #fff; border: 1px solid #d1d5db; border-radius: 12px; padding: 4px 6px; transition: border-color .2s, box-shadow .2s; }
+    .date-input:focus-within { border-color: #14b8a6; box-shadow: 0 0 0 3px rgba(20, 184, 166, .15); }
+    .date-input input { width: 30px; border: none; outline: none; background: transparent; text-align: center; font-size: 16px; font-weight: 700; padding: 9px 0; color: var(--text); font-family: inherit; min-width: 0; }
+    .date-input input::placeholder { color: #cbd5e1; font-weight: 400; }
+    .date-input .sep { color: #9ca3af; font-weight: 700; }
+    .date-input .y20 { color: #6b7280; font-size: 16px; font-weight: 700; margin-right: 0; }
+
+    .leaves-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .leave-chip { display: flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; white-space: nowrap; background: linear-gradient(90deg, #eef2ff 0%, #f5f3ff 100%); border: 1px solid #c7d2fe; border-radius: 999px; padding: 3px 4px 3px 12px; font-size: 12px; color: #3730a3; }
+    .leave-chip .lv-days { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; font-weight: 700; border-radius: 999px; padding: 1px 10px; }
+    .leave-chip .lv-dates { font-weight: 600; }
+    @media (max-width: 700px) {
+      tbody td:nth-child(3) { flex-wrap: wrap; }
+      .leaves-list { flex-basis: 100%; margin-top: 2px; }
+      .leave-chip { width: 100%; justify-content: space-between; }
+    }
+
+    /* ===== Round 6: keyboard-safe modals + RTL dates ===== */
+    .modal-overlay { top: var(--vvt, 0px); bottom: auto; height: var(--vvh, 100%); padding: 12px 14px; overscroll-behavior: contain; }
+    .modal { max-height: calc(var(--vvh, 100dvh) - 24px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+    .modal-footer { position: sticky; bottom: 0; background: #fff; }
+    .date-input input::placeholder { font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="page-header">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <path d="M9 16l2 2 4-4"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="org-name"><span>ديوان المحاسبة</span></div>
+          <h1>نظام اجازات موظفي فرع <span class="accent">غدامس</span></h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- Top row: employee count + admin login on one line -->
+    <div class="top-row">
+      <!-- Stats: employee count only -->
+      <section class="stats">
+        <div class="stat-card teal">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">عدد الموظفين</div>
+            <div class="stat-value" id="statTotalEmployees">0</div>
+          </div>
+        </div>
+      </section>
+      <div class="header-actions">
+        <div class="admin-badge admin-only" id="adminBadge">
+          <span class="dot"></span>
+          <span>وضع المدير</span>
+          <button class="btn btn-secondary btn-small" id="btnLogout" style="padding:6px 10px;margin-right:4px;">خروج</button>
+        </div>
+        <button class="btn btn-secondary" id="btnOpenLoginModal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          دخول المدير
+        </button>
+        <button class="btn btn-primary admin-only" id="btnOpenAddModal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          إضافة موظف جديد
+        </button>
+      </div>
+    </div>
+
+    <div class="refresh-row">
+      <button class="refresh-btn" id="btnRefreshData" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+        <span>تحديث</span>
+      </button>
+    </div>
+
+    <!-- hidden sync elements (kept so the script works) -->
+    <div style="display:none" aria-hidden="true">
+      <span id="syncDot" class="sync-dot loading"></span>
+      <span id="syncText"></span>
+      <span id="lastUpdatedText"></span>
+    </div>
+
+
+    <!-- Table -->
+    <section class="table-card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الموظف</th>
+              <th>الرصيد الإجمالي</th>
+              <th>المأخوذة خلال العام</th>
+              <th>نسبة الاستخدام</th>
+              <th class="admin-only">إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="employeesTableBody">
+            <!-- Rows rendered by JS -->
+          </tbody>
+        </table>
+        <div class="empty-state" id="emptyState" style="display: none;">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <line x1="23" y1="11" x2="17" y2="11"></line>
+            </svg>
+          </div>
+          <h3>لا يوجد موظفون</h3>
+          <p>لم تتم إضافة أي موظف بعد.</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">صفحة مشتركة لموظفي فرع غدامس لعرض أرصدة الإجازات. التعديلات تتم من المدير فقط وتظهر للجميع بعد الحفظ.</p>
+  </div>
+
+  <!-- Add Employee Modal -->
+  <div class="modal-overlay" id="addModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="addModalTitle">إضافة موظف جديد</h3>
+          <p>أدخل بيانات الموظف ورصيد الإجازات</p>
+        </div>
+        <button class="modal-close" id="btnCloseAddModal" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="addEmployeeForm" novalidate>
+          <div class="form-group">
+            <label for="employeeName">اسم الموظف <span class="req">*</span></label>
+            <input type="text" id="employeeName" class="form-control" placeholder="مثال: أحمد محمد" autocomplete="off">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="employeeBalance">الرصيد الإجمالي (أيام) <span class="req">*</span></label>
+              <input type="number" id="employeeBalance" class="form-control" placeholder="مثال: 21" min="0" step="1">
+            </div>
+            <div class="form-group">
+              <label for="employeeTaken">المأخوذة خلال العام (أيام)</label>
+              <input type="number" id="employeeTaken" class="form-control" placeholder="0" min="0" step="1" value="0">
+            </div>
+          </div>
+          <p class="form-hint">يمكنك تعديل الرصيد لاحقاً من خلال تسجيل الإجازات أو إضافة رصيد جديد.</p>
+          <div class="form-error" id="addFormError"></div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-block" id="btnSaveEmployee">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+          حفظ الموظف
+        </button>
+        <button class="btn btn-secondary btn-block" id="btnCancelAdd">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Record Leave Modal -->
+  <div class="modal-overlay" id="leaveModal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="leaveModalTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="leaveModalTitle">تسجيل إجازة</h3>
+          <p>خصم أيام من رصيد الموظف</p>
+        </div>
+        <button class="modal-close" id="btnCloseLeaveModal" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="leave-employee-info" id="leaveEmployeeInfo">
+          <!-- Filled by JS -->
+        </div>
+        <div class="form-group">
+          <label for="leaveDays">عدد أيام الإجازة <span class="req">*</span></label>
+          <input type="number" id="leaveDays" class="form-control" placeholder="مثال: 2" min="1" step="1">
+          <p class="form-hint" id="leaveHint"></p>
+        </div>
+        <div class="date-row">
+          <div class="date-col">
+            <label>تبدأ من <span class="req">*</span></label>
+            <div class="date-input" dir="rtl">
+              <input type="text" inputmode="numeric" maxlength="2" placeholder="يوم" id="leaveFromD" aria-label="يوم بداية الإجازة" autocomplete="off">
+              <span class="sep">/</span>
+              <input type="text" inputmode="numeric" maxlength="2" placeholder="شهر" id="leaveFromM" aria-label="شهر بداية الإجازة" autocomplete="off">
+              <span class="sep">/</span>
+              <input type="text" inputmode="numeric" maxlength="2" placeholder="سنة" id="leaveFromY" aria-label="سنة بداية الإجازة" autocomplete="off">
+              <span class="y20">20</span>
+            </div>
+          </div>
+          <div class="date-col">
+            <label>إلى <span class="req">*</span></label>
+            <div class="date-input" dir="rtl">
+              <input type="text" inputmode="numeric" maxlength="2" placeholder="يوم" id="leaveToD" aria-label="يوم نهاية الإجازة" autocomplete="off">
+              <span class="sep">/</span>
+              <input type="text" inputmode="numeric" maxlength="2" placeholder="شهر" id="leaveToM" aria-label="شهر نهاية الإجازة" autocomplete="off">
+              <span class="sep">/</span>
+              <input type="text" inputmode="numeric" maxlength="2" placeholder="سنة" id="leaveToY" aria-label="سنة نهاية الإجازة" autocomplete="off">
+              <span class="y20">20</span>
+            </div>
+          </div>
+        </div>
+        <p class="form-hint">اكتب التاريخ من اليمين إلى اليسار: اليوم ثم الشهر ثم السنة.</p>
+        <div class="form-error" id="leaveFormError"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-block" id="btnConfirmLeave">تسجيل الإجازة</button>
+        <button class="btn btn-secondary btn-block" id="btnCancelLeave">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Balance Modal -->
+  <div class="modal-overlay" id="balanceModal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="balanceModalTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="balanceModalTitle">إضافة رصيد جديد</h3>
+          <p>إضافة رصيد إجازات للموظف (بداية كل عام)</p>
+        </div>
+        <button class="modal-close" id="btnCloseBalanceModal" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="leave-employee-info" id="balanceEmployeeInfo"></div>
+        <div class="form-group">
+          <label for="balanceDays">عدد أيام الرصيد المضاف <span class="req">*</span></label>
+          <input type="number" id="balanceDays" class="form-control" placeholder="مثال: 30" min="1" step="1">
+          <p class="form-hint" id="balanceHint"></p>
+        </div>
+        <label class="check-row" for="balanceResetTaken">
+          <input type="checkbox" id="balanceResetTaken" checked>
+          <span>بدء عام جديد: تصفير «المأخوذة خلال العام» وسجل الإجازات</span>
+        </label>
+        <div class="form-error" id="balanceFormError"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-block" id="btnConfirmBalance">إضافة الرصيد</button>
+        <button class="btn btn-secondary btn-block" id="btnCancelBalance">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="deleteModalTitle">حذف الموظف</h3>
+          <p>هذا الإجراء لا يمكن التراجع عنه</p>
+        </div>
+        <button class="modal-close" id="btnCloseDeleteModal" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="deleteMessage" style="font-size: 15px; color: #4b5563;"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger btn-block" id="btnConfirmDelete">حذف</button>
+        <button class="btn btn-secondary btn-block" id="btnCancelDelete">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="loginModalTitle">دخول المدير</h3>
+          <p>أدخل الرقم السري لتعديل بيانات الإجازات</p>
+        </div>
+        <button class="modal-close" id="btnCloseLoginModal" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="adminPassword">الرقم السري <span class="req">*</span></label>
+          <input type="password" id="adminPassword" class="form-control" placeholder="أدخل الرقم السري">
+          <p class="login-note">الصلاحية مخصصة للمدير فقط لإضافة الموظفين وتسجيل الإجازات وتعديل البيانات.</p>
+        </div>
+        <div class="form-error" id="loginError"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-block" id="btnConfirmLogin">دخول</button>
+        <button class="btn btn-secondary btn-block" id="btnCancelLogin">إلغاء</button>
+      </div>
+    </div>
+  </div>
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    // ==========================
+    // Configuration / Shared Storage
+    // ==========================
+    // Shared cloud storage. Any change saved by admin will be visible to everyone.
+    const API_URL = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a262161f827f66';
+    const ADMIN_PASSWORD = 'a123';
+    const ADMIN_SESSION_KEY = 'ghadames_admin_session_v1';
+    const LOCAL_CACHE_KEY = 'ghadames_vacations_cache_v1';
+
+    const defaultEmployees = [
+      { id: 1, name: 'أحمد محمد العتيبي', balance: 30, taken: 8 },
+      { id: 2, name: 'سارة خالد العلي', balance: 21, taken: 5 },
+      { id: 3, name: 'عبدالله فهد السالم', balance: 24, taken: 18 },
+      { id: 4, name: 'نورة سعد الحربي', balance: 18, taken: 16 },
+      { id: 5, name: 'محمد يوسف الغامدي', balance: 30, taken: 0 }
+    ];
+
+    let employees = [];
+    let nextId = 1;
+    let activeLeaveEmployeeId = null;
+    let activeDeleteEmployeeId = null;
+    let isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+    let isSaving = false;
+
+    function getDefaultState() {
+      return { employees: JSON.parse(JSON.stringify(defaultEmployees)), nextId: 6 };
+    }
+
+    function normalizeState(data) {
+      const src = (data && typeof data === 'object') ? data : {};
+      const list = Array.isArray(src.employees) ? src.employees : getDefaultState().employees;
+      const clean = list.map((e, i) => {
+        const balance = Math.max(0, parseInt(e.balance, 10) || 0);
+        const takenRaw = Math.max(0, parseInt(e.taken, 10) || 0);
+        const leaves = (Array.isArray(e.leaves) ? e.leaves : [])
+          .map(l => ({
+            days: parseInt(l && l.days, 10) || 0,
+            from: String((l && l.from) || ''),
+            to: String((l && l.to) || '')
+          }))
+          .filter(l => l.days > 0 && /^\d{4}-\d{2}-\d{2}$/.test(l.from) && /^\d{4}-\d{2}-\d{2}$/.test(l.to));
+        return {
+          id: Number(e.id) || (i + 1),
+          name: String(e.name || '').trim() || ('موظف ' + (i + 1)),
+          balance: balance,
+          taken: Math.min(takenRaw, balance),
+          leaves: leaves
+        };
+      });
+      let nid = parseInt(src.nextId, 10);
+      if (!Number.isFinite(nid) || nid <= 0) {
+        nid = clean.reduce((m, e) => Math.max(m, Number(e.id) || 0), 0) + 1;
+      }
+      return { employees: clean, nextId: nid };
+    }
+
+    function loadCache() {
+      try {
+        const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+        if (!raw) return null;
+        return normalizeState(JSON.parse(raw));
+      } catch (e) { return null; }
+    }
+
+    function saveCache() {
+      try {
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify({ employees, nextId, savedAt: new Date().toISOString() }));
+      } catch (e) { /* ignore */ }
+    }
+
+    function setSyncStatus(state, text) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncText');
+      if (dot) { dot.className = 'sync-dot ' + (state || ''); }
+      if (label) { label.textContent = text; }
+    }
+
+    function setLastUpdated(date) {
+      const el = document.getElementById('lastUpdatedText');
+      if (!el) return;
+      const d = date ? new Date(date) : new Date();
+      const pad = n => String(n).padStart(2, '0');
+      el.textContent = 'آخر تحديث: ' + d.getFullYear() + '/' + pad(d.getMonth()+1) + '/' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+
+    function applyAdminUI() {
+      document.body.classList.toggle('is-admin', isAdmin);
+      const loginBtn = document.getElementById('btnOpenLoginModal');
+      if (loginBtn) loginBtn.style.display = isAdmin ? 'none' : 'inline-flex';
+      const badge = document.getElementById('adminBadge');
+      if (badge) badge.style.display = isAdmin ? 'inline-flex' : 'none';
+    }
+
+    function openLoginModal() {
+      const err = document.getElementById('loginError');
+      const input = document.getElementById('adminPassword');
+      if (err) { err.textContent = ''; err.classList.remove('show'); }
+      if (input) input.value = '';
+      openModal('loginModal');
+      setTimeout(() => { if (input) input.focus(); }, 100);
+    }
+    function closeLoginModal() { closeModal('loginModal'); }
+    function handleLogin() {
+      const input = document.getElementById('adminPassword');
+      const err = document.getElementById('loginError');
+      const pass = input ? input.value : '';
+      if (pass !== ADMIN_PASSWORD) {
+        if (err) { err.textContent = 'الرقم السري غير صحيح.'; err.classList.add('show'); }
+        return;
+      }
+      isAdmin = true;
+      sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+      applyAdminUI();
+      render();
+      closeLoginModal();
+      showToast('تم تسجيل دخول المدير بنجاح.', 'success');
+    }
+    function handleLogout() {
+      isAdmin = false;
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      applyAdminUI();
+      render();
+      showToast('تم تسجيل الخروج من وضع المدير.', 'success');
+    }
+    function requireAdmin() {
+      if (isAdmin) return true;
+      showToast('هذه العملية متاحة للمدير فقط. يرجى تسجيل الدخول.', 'error');
+      openLoginModal();
+      return false;
+    }
+
+    async function fetchRemoteState() {
+      const res = await fetch(API_URL, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json();
+      const payload = (json && json.data) ? json.data : json;
+      return normalizeState(payload);
+    }
+
+    async function saveRemoteState() {
+      const payload = { name: 'ghadames-leaves', data: { employees, nextId } };
+      const res = await fetch(API_URL, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json().catch(() => ({}));
+    }
+
+    async function persistState(successMessage) {
+      if (isSaving) return false;
+      isSaving = true;
+      setSyncStatus('loading', 'جارٍ حفظ التغييرات...');
+      try {
+        await saveRemoteState();
+        saveCache();
+        setLastUpdated(new Date());
+        setSyncStatus('ok', 'تم حفظ التغييرات وظهورها للجميع');
+        if (successMessage) showToast(successMessage, 'success');
+        return true;
+      } catch (e) {
+        console.error(e);
+        setSyncStatus('err', 'تعذر حفظ التغييرات (تحقق من الاتصال)');
+        showToast('تعذر حفظ التغييرات على الخادم. حاول مرة أخرى.', 'error');
+        return false;
+      } finally {
+        isSaving = false;
+      }
+    }
+
+    async function loadInitialData(showLoading) {
+      if (showLoading) setSyncStatus('loading', 'جارٍ تحميل البيانات...');
+      try {
+        const state = await fetchRemoteState();
+        employees = state.employees;
+        nextId = state.nextId;
+        saveCache();
+        render();
+        setLastUpdated(new Date());
+        setSyncStatus('ok', 'البيانات محدثة');
+      } catch (e) {
+        console.error(e);
+        const cached = loadCache();
+        if (cached) {
+          employees = cached.employees;
+          nextId = cached.nextId;
+          render();
+          setSyncStatus('err', 'تعذر الاتصال - يتم عرض آخر نسخة محفوظة محلياً');
+        } else {
+          const def = getDefaultState();
+          employees = def.employees;
+          nextId = def.nextId;
+          render();
+          setSyncStatus('err', 'تعذر تحميل البيانات من الخادم');
+        }
+      }
+    }
+
+    // ==========================
+    // Helpers
+    // ==========================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function getInitial(name) {
+      const trimmed = (name || '').trim();
+      return trimmed ? trimmed.charAt(0) : '؟';
+    }
+
+    function avatarColor(name) {
+      const colors = [
+        ['#0f766e', '#14b8a6'],
+        ['#2563eb', '#60a5fa'],
+        ['#7c3aed', '#a78bfa'],
+        ['#db2777', '#f472b6'],
+        ['#ea580c', '#fb923c'],
+        ['#0891b2', '#22d3ee'],
+        ['#4f46e5', '#818cf8'],
+        ['#059669', '#34d399']
+      ];
+      let hash = 0;
+      const s = String(name || '');
+      for (let i = 0; i < s.length; i++) {
+        hash = s.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      const idx = Math.abs(hash) % colors.length;
+      return colors[idx];
+    }
+
+    function usageClass(percent) {
+      if (percent >= 85) return 'critical';
+      if (percent >= 60) return 'low';
+      return 'good';
+    }
+
+    function formatDateDisplay(iso) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+      // shown left-to-right as year/month/day, so the day sits on the right (same as the input fields)
+      return m ? (m[1] + '/' + m[2] + '/' + m[3]) : '';
+    }
+
+    function normalizeDigits(str) {
+      return String(str || '')
+        .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
+        .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0))
+        .replace(/\D/g, '');
+    }
+
+    // returns 'YYYY-MM-DD' or null when the date is not a real calendar date
+    function buildIsoDate(dd, mm, yy) {
+      const d = parseInt(dd, 10), m = parseInt(mm, 10), y = 2000 + parseInt(yy, 10);
+      if (!Number.isInteger(d) || !Number.isInteger(m) || !Number.isInteger(y - 2000)) return null;
+      if (String(yy).length !== 2 || m < 1 || m > 12 || d < 1) return null;
+      const daysInMonth = new Date(y, m, 0).getDate();
+      if (d > daysInMonth) return null;
+      const pad = n => String(n).padStart(2, '0');
+      return y + '-' + pad(m) + '-' + pad(d);
+    }
+
+    function formatDays(n) {
+      return Number(n);
+    }
+
+    function showToast(message, type) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast ' + (type || '');
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.remove();
+      }, 3000);
+    }
+
+    // ==========================
+    // Rendering
+    // ==========================
+    function render() {
+      const tbody = document.getElementById('employeesTableBody');
+      const emptyState = document.getElementById('emptyState');
+      const filtered = employees.slice();
+
+      // Stats: employee count only (based on all employees)
+      const totalEmployees = employees.length;
+      document.getElementById('statTotalEmployees').textContent = totalEmployees;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+
+      tbody.innerHTML = filtered.map(emp => {
+        const balance = Number(emp.balance || 0);
+        const taken = Number(emp.taken || 0);
+        const remaining = Math.max(0, balance - taken);
+        const usedPercent = balance > 0 ? Math.min(100, Math.round((taken / balance) * 100)) : (taken > 0 ? 100 : 0);
+        const barClass = usageClass(usedPercent);
+        const leavesHtml = (Array.isArray(emp.leaves) && emp.leaves.length) ? `
+              <div class="leaves-list">
+                ${emp.leaves.map(l => `<div class="leave-chip"><span class="lv-days">${Number(l.days)} يوم</span><span class="lv-dates">من <bdi dir="ltr">${formatDateDisplay(l.from)}</bdi> إلى <bdi dir="ltr">${formatDateDisplay(l.to)}</bdi></span></div>`).join('')}
+              </div>` : '';
+        const [c1, c2] = avatarColor(emp.name);
+        const initials = getInitial(emp.name);
+        const safeName = escapeHtml(emp.name);
+
+        return `
+          <tr>
+            <td>
+              <div class="employee-cell">
+                <div class="avatar" style="background: linear-gradient(135deg, ${c1}, ${c2});">${escapeHtml(initials)}</div>
+                <div>
+                  <div class="employee-name">${safeName}</div>
+                  <div class="employee-id">رقم الموظف: #${emp.id}</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="num-badge total">${formatDays(balance)} يوم</span></td>
+            <td><span class="num-badge taken">${formatDays(taken)} يوم</span>${leavesHtml}</td>
+            <td>
+              <div class="usage-wrap">
+                <div class="usage-label">
+                  <span>المستخدم</span>
+                  <strong>${usedPercent}%</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-bar ${barClass}" style="width: ${usedPercent}%;"></div>
+                </div>
+              </div>
+            </td>
+            ${isAdmin ? `
+            <td class="admin-only">
+              <div class="actions">
+                <button class="btn-icon labeled balance" data-action="balance" data-id="${emp.id}" title="إضافة رصيد جديد">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                    <line x1="8" y1="12" x2="16" y2="12"></line>
+                  </svg>
+                  <span>رصيد</span>
+                </button>
+                <button class="btn-icon labeled leave" data-action="leave" data-id="${emp.id}" title="تسجيل إجازة" ${remaining <= 0 ? 'disabled' : ''}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                    <line x1="10" y1="16" x2="14" y2="16"></line>
+                  </svg>
+                  <span>إجازة</span>
+                </button>
+                <button class="btn-icon delete" data-action="delete" data-id="${emp.id}" title="حذف الموظف">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    <path d="M10 11v6"></path>
+                    <path d="M14 11v6"></path>
+                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                  </svg>
+                </button>
+              </div>
+            </td>` : ''}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==========================
+    // Modal helpers
+    // ==========================
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add('open');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('open');
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+    }
+
+    // Close modal when clicking overlay background
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+          overlay.classList.remove('open');
+        }
+      });
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllModals();
+      }
+    });
+
+    // ==========================
+    // Add Employee
+    // ==========================
+    const addModal = document.getElementById('addModal');
+    const addForm = document.getElementById('addEmployeeForm');
+    const addFormError = document.getElementById('addFormError');
+
+    function openAddModal() {
+      addForm.reset();
+      document.getElementById('employeeTaken').value = 0;
+      addFormError.textContent = '';
+      addFormError.classList.remove('show');
+      openModal('addModal');
+      setTimeout(() => document.getElementById('employeeName').focus(), 100);
+    }
+
+    function closeAddModal() {
+      closeModal('addModal');
+    }
+
+    function showAddError(msg) {
+      addFormError.textContent = msg;
+      addFormError.classList.add('show');
+    }
+
+    async function handleSaveEmployee() {
+      if (!requireAdmin()) return;
+      const name = document.getElementById('employeeName').value.trim();
+      const balanceRaw = document.getElementById('employeeBalance').value;
+      const takenRaw = document.getElementById('employeeTaken').value;
+
+      const balance = balanceRaw === '' ? NaN : Number(balanceRaw);
+      const taken = takenRaw === '' ? 0 : Number(takenRaw);
+
+      if (!name) {
+        showAddError('يرجى إدخال اسم الموظف.');
+        return;
+      }
+      if (!Number.isFinite(balance) || balance < 0 || !Number.isInteger(balance)) {
+        showAddError('يرجى إدخال رصيد إجمالي صحيح (رقم صحيح أكبر أو يساوي 0).');
+        return;
+      }
+      if (!Number.isFinite(taken) || taken < 0 || !Number.isInteger(taken)) {
+        showAddError('يرجى إدخال عدد أيام مأخوذة صحيح (رقم صحيح أكبر أو يساوي 0).');
+        return;
+      }
+      if (taken > balance) {
+        showAddError('عدد الإجازات المأخوذة لا يمكن أن يكون أكبر من الرصيد الإجمالي.');
+        return;
+      }
+
+      const previous = JSON.parse(JSON.stringify(employees));
+      const prevNextId = nextId;
+      const newEmployee = { id: nextId++, name: name, balance: balance, taken: taken };
+      employees.push(newEmployee);
+      render();
+      closeAddModal();
+      const ok = await persistState('تمت إضافة الموظف بنجاح.');
+      if (!ok) {
+        employees = previous;
+        nextId = prevNextId;
+        render();
+        openAddModal();
+        document.getElementById('employeeName').value = name;
+        document.getElementById('employeeBalance').value = String(balance);
+        document.getElementById('employeeTaken').value = String(taken);
+        showAddError('تعذر حفظ البيانات على الخادم. تحقق من الاتصال وحاول مرة أخرى.');
+      }
+    }
+
+    document.getElementById('btnOpenAddModal').addEventListener('click', () => { if (requireAdmin()) openAddModal(); });
+    document.getElementById('btnCloseAddModal').addEventListener('click', closeAddModal);
+    document.getElementById('btnCancelAdd').addEventListener('click', closeAddModal);
+    document.getElementById('btnSaveEmployee').addEventListener('click', handleSaveEmployee);
+    document.getElementById('btnOpenLoginModal').addEventListener('click', openLoginModal);
+    document.getElementById('btnCloseLoginModal').addEventListener('click', closeLoginModal);
+    document.getElementById('btnCancelLogin').addEventListener('click', closeLoginModal);
+    document.getElementById('btnConfirmLogin').addEventListener('click', handleLogin);
+    document.getElementById('btnLogout').addEventListener('click', handleLogout);
+    document.getElementById('adminPassword').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); handleLogin(); } });
+    document.getElementById('btnRefreshData').addEventListener('click', async () => {
+      const btn = document.getElementById('btnRefreshData');
+      btn.classList.add('spinning');
+      await loadInitialData(true);
+      btn.classList.remove('spinning');
+      const ok = document.getElementById('syncDot').classList.contains('ok');
+      showToast(ok ? 'تم تحديث البيانات.' : 'تعذر تحديث البيانات. تحقق من الاتصال.', ok ? 'success' : 'error');
+    });
+
+    // Submit on Enter from form inputs
+    addForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      handleSaveEmployee();
+    });
+    // Also handle Enter key on inputs (since button is outside form)
+    addForm.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleSaveEmployee();
+      }
+    });
+
+    // ==========================
+    // Record Leave
+    // ==========================
+    const leaveFormError = document.getElementById('leaveFormError');
+    const LEAVE_DATE_IDS = ['leaveFromD', 'leaveFromM', 'leaveFromY', 'leaveToD', 'leaveToM', 'leaveToY'];
+
+    function openLeaveModal(employeeId) {
+      const emp = employees.find(e => e.id === employeeId);
+      if (!emp) return;
+
+      const remaining = Math.max(0, Number(emp.balance) - Number(emp.taken));
+      if (remaining <= 0) {
+        showToast('لا يوجد رصيد متبقٍ لهذا الموظف.', 'error');
+        return;
+      }
+
+      activeLeaveEmployeeId = employeeId;
+      const [c1, c2] = avatarColor(emp.name);
+      document.getElementById('leaveEmployeeInfo').innerHTML = `
+        <div class="avatar" style="background: linear-gradient(135deg, ${c1}, ${c2});">${escapeHtml(getInitial(emp.name))}</div>
+        <div>
+          <div class="name">${escapeHtml(emp.name)}</div>
+          <div class="meta">الرصيد المتبقي: <strong>${remaining} يوم</strong></div>
+        </div>
+      `;
+      document.getElementById('leaveDays').value = '';
+      LEAVE_DATE_IDS.forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('leaveDays').max = String(remaining);
+      document.getElementById('leaveHint').textContent = `الحد الأقصى المتاح للتسجيل: ${remaining} يوم.`;
+      leaveFormError.textContent = '';
+      leaveFormError.classList.remove('show');
+      openModal('leaveModal');
+      setTimeout(() => document.getElementById('leaveDays').focus(), 100);
+    }
+
+    function closeLeaveModal() {
+      activeLeaveEmployeeId = null;
+      closeModal('leaveModal');
+    }
+
+    function showLeaveError(msg) {
+      leaveFormError.textContent = msg;
+      leaveFormError.classList.add('show');
+    }
+
+    async function handleConfirmLeave() {
+      if (!requireAdmin()) return;
+      const emp = employees.find(e => e.id === activeLeaveEmployeeId);
+      if (!emp) {
+        closeLeaveModal();
+        return;
+      }
+
+      const daysRaw = document.getElementById('leaveDays').value;
+      const days = daysRaw === '' ? NaN : Number(daysRaw);
+      const remaining = Math.max(0, Number(emp.balance) - Number(emp.taken));
+
+      if (!Number.isFinite(days) || !Number.isInteger(days) || days <= 0) {
+        showLeaveError('يرجى إدخال عدد أيام صحيح (1 أو أكثر).');
+        return;
+      }
+      if (days > remaining) {
+        showLeaveError(`لا يمكن تسجيل ${days} يوم. الرصيد المتبقي هو ${remaining} يوم فقط.`);
+        return;
+      }
+
+      const v = id => document.getElementById(id).value;
+      const fromIso = buildIsoDate(v('leaveFromD'), v('leaveFromM'), v('leaveFromY'));
+      const toIso = buildIsoDate(v('leaveToD'), v('leaveToM'), v('leaveToY'));
+      if (!fromIso) {
+        showLeaveError('يرجى إدخال تاريخ بداية الإجازة بشكل صحيح (يوم / شهر / سنة).');
+        return;
+      }
+      if (!toIso) {
+        showLeaveError('يرجى إدخال تاريخ نهاية الإجازة بشكل صحيح (يوم / شهر / سنة).');
+        return;
+      }
+      if (toIso < fromIso) {
+        showLeaveError('تاريخ نهاية الإجازة لا يمكن أن يسبق تاريخ البداية.');
+        return;
+      }
+
+      const previous = JSON.parse(JSON.stringify(employees));
+      emp.taken = Number(emp.taken) + days;
+      if (!Array.isArray(emp.leaves)) emp.leaves = [];
+      emp.leaves.push({ days: days, from: fromIso, to: toIso });
+      render();
+      closeLeaveModal();
+      const ok = await persistState(`تم تسجيل ${days} يوم إجازة لـ ${emp.name}.`);
+      if (!ok) {
+        employees = previous;
+        render();
+        openLeaveModal(emp.id);
+        showLeaveError('تعذر حفظ التغيير على الخادم. حاول مرة أخرى.');
+      }
+    }
+
+    LEAVE_DATE_IDS.forEach((id, idx) => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => {
+        const clean = normalizeDigits(el.value).slice(0, 2);
+        if (el.value !== clean) el.value = clean;
+        if (clean.length === 2 && idx < LEAVE_DATE_IDS.length - 1) {
+          document.getElementById(LEAVE_DATE_IDS[idx + 1]).focus();
+        }
+      });
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && el.value === '' && idx > 0) {
+          document.getElementById(LEAVE_DATE_IDS[idx - 1]).focus();
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          handleConfirmLeave();
+        }
+      });
+      el.addEventListener('focus', () => el.select());
+    });
+
+    document.getElementById('btnCloseLeaveModal').addEventListener('click', closeLeaveModal);
+    document.getElementById('btnCancelLeave').addEventListener('click', closeLeaveModal);
+    document.getElementById('btnConfirmLeave').addEventListener('click', handleConfirmLeave);
+    document.getElementById('leaveDays').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleConfirmLeave();
+      }
+    });
+
+    // ==========================
+    // Add Balance (start of year)
+    // ==========================
+    let activeBalanceEmployeeId = null;
+    const balanceFormError = document.getElementById('balanceFormError');
+
+    function updateBalanceHint() {
+      const emp = employees.find(e => e.id === activeBalanceEmployeeId);
+      const hint = document.getElementById('balanceHint');
+      if (!emp) { hint.textContent = ''; return; }
+      const add = Number(document.getElementById('balanceDays').value);
+      if (Number.isInteger(add) && add > 0) {
+        hint.textContent = `الرصيد الإجمالي بعد الإضافة: ${Number(emp.balance) + add} يوم.`;
+      } else {
+        hint.textContent = `الرصيد الإجمالي الحالي: ${Number(emp.balance)} يوم.`;
+      }
+    }
+
+    function openBalanceModal(employeeId) {
+      const emp = employees.find(e => e.id === employeeId);
+      if (!emp) return;
+      activeBalanceEmployeeId = employeeId;
+      const [c1, c2] = avatarColor(emp.name);
+      document.getElementById('balanceEmployeeInfo').innerHTML = `
+        <div class="avatar" style="background: linear-gradient(135deg, ${c1}, ${c2});">${escapeHtml(getInitial(emp.name))}</div>
+        <div>
+          <div class="name">${escapeHtml(emp.name)}</div>
+          <div class="meta">الرصيد الحالي: <strong>${Number(emp.balance)} يوم</strong><br>المأخوذة خلال العام: <strong>${Number(emp.taken)} يوم</strong></div>
+        </div>
+      `;
+      document.getElementById('balanceDays').value = '';
+      document.getElementById('balanceResetTaken').checked = true;
+      balanceFormError.textContent = '';
+      balanceFormError.classList.remove('show');
+      updateBalanceHint();
+      openModal('balanceModal');
+      setTimeout(() => document.getElementById('balanceDays').focus(), 100);
+    }
+
+    function closeBalanceModal() {
+      activeBalanceEmployeeId = null;
+      closeModal('balanceModal');
+    }
+
+    function showBalanceError(msg) {
+      balanceFormError.textContent = msg;
+      balanceFormError.classList.add('show');
+    }
+
+    async function handleConfirmBalance() {
+      if (!requireAdmin()) return;
+      const emp = employees.find(e => e.id === activeBalanceEmployeeId);
+      if (!emp) { closeBalanceModal(); return; }
+
+      const raw = document.getElementById('balanceDays').value;
+      const days = raw === '' ? NaN : Number(raw);
+      if (!Number.isFinite(days) || !Number.isInteger(days) || days <= 0) {
+        showBalanceError('يرجى إدخال عدد أيام صحيح (1 أو أكثر).');
+        return;
+      }
+      const resetTaken = document.getElementById('balanceResetTaken').checked;
+
+      const previous = JSON.parse(JSON.stringify(employees));
+      emp.balance = Number(emp.balance) + days;
+      if (resetTaken) { emp.taken = 0; emp.leaves = []; }
+      const empId = emp.id;
+      const empName = emp.name;
+      render();
+      closeBalanceModal();
+      const ok = await persistState(`تمت إضافة ${days} يوم إلى رصيد ${empName}.`);
+      if (!ok) {
+        employees = previous;
+        render();
+        openBalanceModal(empId);
+        showBalanceError('تعذر حفظ التغيير على الخادم. حاول مرة أخرى.');
+      }
+    }
+
+    document.getElementById('btnCloseBalanceModal').addEventListener('click', closeBalanceModal);
+    document.getElementById('btnCancelBalance').addEventListener('click', closeBalanceModal);
+    document.getElementById('btnConfirmBalance').addEventListener('click', handleConfirmBalance);
+    document.getElementById('balanceDays').addEventListener('input', updateBalanceHint);
+    document.getElementById('balanceDays').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); handleConfirmBalance(); }
+    });
+
+    // ==========================
+    // Delete Employee
+    // ==========================
+    function openDeleteModal(employeeId) {
+      const emp = employees.find(e => e.id === employeeId);
+      if (!emp) return;
+      activeDeleteEmployeeId = employeeId;
+      document.getElementById('deleteMessage').innerHTML =
+        `هل أنت متأكد من حذف الموظف <strong style="color:#1f2937;">${escapeHtml(emp.name)}</strong>؟ سيتم حذف جميع بيانات الإجازات الخاصة به.`;
+      openModal('deleteModal');
+    }
+
+    function closeDeleteModal() {
+      activeDeleteEmployeeId = null;
+      closeModal('deleteModal');
+    }
+
+    async function handleConfirmDelete() {
+      if (!requireAdmin()) return;
+      const emp = employees.find(e => e.id === activeDeleteEmployeeId);
+      if (!emp) {
+        closeDeleteModal();
+        return;
+      }
+      const previous = JSON.parse(JSON.stringify(employees));
+      const name = emp.name;
+      employees = employees.filter(e => e.id !== activeDeleteEmployeeId);
+      render();
+      closeDeleteModal();
+      const ok = await persistState(`تم حذف الموظف ${name}.`);
+      if (!ok) {
+        employees = previous;
+        render();
+      }
+    }
+
+    document.getElementById('btnCloseDeleteModal').addEventListener('click', closeDeleteModal);
+    document.getElementById('btnCancelDelete').addEventListener('click', closeDeleteModal);
+    document.getElementById('btnConfirmDelete').addEventListener('click', handleConfirmDelete);
+
+    // ==========================
+    // Table actions (delegation)
+    // ==========================
+    document.getElementById('employeesTableBody').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      if (!requireAdmin()) return;
+      const id = Number(btn.getAttribute('data-id'));
+      const action = btn.getAttribute('data-action');
+      if (action === 'leave') {
+        openLeaveModal(id);
+      } else if (action === 'balance') {
+        openBalanceModal(id);
+      } else if (action === 'delete') {
+        openDeleteModal(id);
+      }
+    });
+
+    // ==========================
+    // Search
+    // ==========================
+
+    // ==========================
+    // Keep modals usable when the on-screen keyboard is open
+    // ==========================
+    function syncViewport() {
+      const vv = window.visualViewport;
+      const h = vv ? vv.height : window.innerHeight;
+      const t = vv ? vv.offsetTop : 0;
+      document.documentElement.style.setProperty('--vvh', h + 'px');
+      document.documentElement.style.setProperty('--vvt', t + 'px');
+    }
+    syncViewport();
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncViewport);
+      window.visualViewport.addEventListener('scroll', syncViewport);
+    }
+    window.addEventListener('resize', syncViewport);
+    document.addEventListener('focusin', (e) => {
+      const t = e.target;
+      if (t && t.closest && t.closest('.modal') && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) {
+        setTimeout(() => { try { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) {} }, 300);
+      }
+    });
+
+    // ==========================
+    // Init
+    // ==========================
+    applyAdminUI();
+    const cached = loadCache();
+    if (cached) { employees = cached.employees; nextId = cached.nextId; render(); }
+    else { const def = getDefaultState(); employees = def.employees; nextId = def.nextId; render(); }
+    loadInitialData(true);
+    // Auto-refresh for employees view (every 30 seconds)
+    setInterval(() => { loadInitialData(false); }, 30000);
+  </script>
+</body>
+</html>
